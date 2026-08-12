@@ -1,7 +1,60 @@
 @import "tailwindcss";
 
+:root {
+    --background: #f8f8f8;
+    --foreground: #ffffff;
+    --brand: #ffbb00;
+    --brand-light: #ffc933;
+    --brand-dark: #3f3416;
+    --text: #202020;
+    --muted: #a1a1a1;
+    --muted-darker: #2b2b2b;
+    --muted-dark: #3c3c3c;
+    color: var(--text);
+}
+
+@theme inline {
+    --color-text: var(--text);
+    --color-brand: var(--brand);
+    --color-brand-light: var(--brand-light);
+    --color-brand-dark: var(--brand-dark);
+    --color-foreground: var(--foreground);
+    --color-background: var(--background);
+    --color-muted: var(--muted);
+    --color-muted-darker: var(--muted-darker);
+    --color-muted-dark: var(--muted-dark);
+    --color-vibrant-yellow: #ffde59;
+}
+
+*:focus-visible {
+    outline: none;
+}
+
+button, a {
+    cursor: pointer;
+}
+
 @media (max-width: 767px) {
     html {
-        font-size: 12px;
+        font-size: 14px;
+    }
+
+}
+
+@layer components {
+    .animate-swipe {
+        animation: swipe 10s infinite;
+    }
+}
+
+@keyframes swipe {
+    0% {
+        translate: 0;
+    }
+    50% {
+        translate: -100% 0;
+    }
+    100% {
+        translate: 0;
     }
 }
